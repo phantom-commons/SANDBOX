@@ -1,0 +1,30 @@
+{
+  "name": "concept_image",
+  "description": "General concept-image route: ComfyUI workflow + prompt -> image. No hardcoded values.",
+  "required": ["Workflow", "Prompt", "Out"],
+  "params": {
+    "Workflow": "{{FACTORY}}/workflows/z_image_turbo_t2i.json",
+    "Prompt": "",
+    "Negative": "low quality, bad anatomy, extra digits, missing digits, extra limbs, missing limbs, blurry, watermark, text",
+    "Out": "",
+    "Width": "1024",
+    "Height": "1024",
+    "Seed": "42"
+  },
+  "steps": [
+    {
+      "id": "generate_concept",
+      "type": "ps1",
+      "script": "tools/comfy_generate.ps1",
+      "args": {
+        "Workflow": "{{Workflow}}",
+        "Prompt": "{{Prompt}}",
+        "Negative": "{{Negative}}",
+        "Out": "{{Out}}",
+        "Width": "{{Width}}",
+        "Height": "{{Height}}",
+        "Seed": "{{Seed}}"
+      }
+    }
+  ]
+}

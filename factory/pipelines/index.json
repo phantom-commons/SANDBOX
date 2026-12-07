@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "description": "Catalog of reusable factory pipelines. Pipelines are data (JSON); jobs supply params. New pipelines should be added here as entries.",
+  "pipelines": [
+    {
+      "name": "asset_3d",
+      "file": "asset_3d.json",
+      "kind": "generation",
+      "summary": "AI image -> textured GLB -> Godot import -> verify. No hardcoded values."
+    },
+    {
+      "name": "asset_pipeline",
+      "file": "asset_pipeline.json",
+      "kind": "generation",
+      "summary": "General AI asset lifecycle: image -> mesh+texture -> import -> verify -> LODs. No hardcoded values.",
+      "composed_of": ["asset_3d", "lods"]
+    },
+    {
+      "name": "ref_board",
+      "file": "ref_board.json",
+      "kind": "references",
+      "summary": "Manifest -> download refs -> build PureRef .pur board. No hardcoded values."
+    },
+    {
+      "name": "concept_image",
+      "file": "concept_image.json",
+      "kind": "concept",
+      "summary": "ComfyUI workflow + prompt -> concept image. No hardcoded values."
+    },
+    {
+      "name": "lods",
+      "file": "lods.json",
+      "kind": "optimization",
+      "summary": "Source GLB -> decimated LOD GLBs + manifest. No hardcoded values."
+    },
+    {
+      "name": "repair_mesh",
+      "file": "repair_mesh.json",
+      "kind": "cleanup",
+      "summary": "Gentle/game/print mesh repair. No hardcoded values."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "asset": "BarrilMadera",
+  "date": "2026-12-06",
+  "method": "lathe procedural low-poly (assets/barril_madera/build_barrel.py + brief.json); TRELLIS route rejected after QA fail, see brief.md",
+  "glb": "godot/assets/models/BarrilMadera.glb",
+  "blend": "blender/imports/BarrilMadera.blend",
+  "final_copy": "assets/barril_madera/final/",
+  "bytes": 782824,
+  "mb": 0.75,
+  "sha256": "100964E286801511F52C70A59FF5A6F31F11818BE11AE4C4D8049302707CFFE1",
+  "visual_tris": 1064,
+  "parts_tris": {"Body": 392, "Hoop1": 224, "Hoop2": 224, "Hoop3": 224},
+  "collider_tris": 120,
+  "verts_visual_glb": 609,
+  "dims_m": [0.6485, 0.9, 0.6485],
+  "base_y": 0,
+  "root": "BarrilMadera_Root",
+  "collection": "AI_Props",
+  "materials": ["WoodAged", "HoopRust", "LidWood"],
+  "textures": [
+    "wood_diffuse.png 1024x512 (procedural, make_barrel_texture.py)",
+    "wood_diffuse_n.png (Laigter normal)",
+    "rust_band.png 512x64 (procedural)",
+    "rust_band_n.png (Laigter normal)",
+    "lid_diffuse.png 512x512 (procedural planks, no hoop shadow)",
+    "lid_diffuse_n.png (Laigter normal)"
+  ],
+  "uv": true,
+  "concept_reference": "assets/barril_madera/concept/chosen.png (ComfyUI seed 103, chosen from 4; style reference)",
+  "qa_sheet": "assets/barril_madera/working/qa_sheet_lathe9.png",
+  "qa_minusx": "assets/barril_madera/working/qa_minusx.png",
+  "godot_import": "godot/assets/models/BarrilMadera.glb.import (2026-12-06 13:38:44)"
+}

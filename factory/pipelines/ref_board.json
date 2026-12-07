@@ -1,0 +1,37 @@
+{
+  "name": "ref_board",
+  "description": "General reference-board route: manifest -> download refs -> build .pur board. No hardcoded values.",
+  "required": ["Manifest", "RefsDir", "OutPur"],
+  "params": {
+    "Manifest": "",
+    "RefsDir": "",
+    "OutPur": "",
+    "Title": "Reference Board",
+    "RowWidth": "8000",
+    "Gap": "60"
+  },
+  "steps": [
+    {
+      "id": "download_refs",
+      "type": "ps1",
+      "script": "tools/download_refs.ps1",
+      "args": {
+        "Manifest": "{{Manifest}}",
+        "OutDir": "{{RefsDir}}"
+      }
+    },
+    {
+      "id": "build_board",
+      "type": "ps1",
+      "script": "tools/build_ref_board.ps1",
+      "args": {
+        "Source": "{{RefsDir}}",
+        "Out": "{{OutPur}}",
+        "Title": "{{Title}}",
+        "RowWidth": "{{RowWidth}}",
+        "Gap": "{{Gap}}",
+        "Preview": "true"
+      }
+    }
+  ]
+}

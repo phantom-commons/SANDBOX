@@ -1,0 +1,50 @@
+{
+  "name": "character_project_example",
+  "description": "General-purpose character project route with review gates. Copy and fill params (no hardcoded values in tools).",
+  "required": ["Manifest", "RefsDir", "OutPur", "Name", "Image"],
+  "params": {
+    "Manifest": "",
+    "RefsDir": "",
+    "OutPur": "",
+    "Title": "Character Refs",
+    "Name": "",
+    "Image": "",
+    "Height": "1.8",
+    "Category": "Props"
+  },
+  "steps": [
+    {
+      "id": "download_refs",
+      "type": "ps1",
+      "script": "tools/download_refs.ps1",
+      "args": { "Manifest": "{{Manifest}}", "OutDir": "{{RefsDir}}" }
+    },
+    {
+      "id": "build_board",
+      "type": "ps1",
+      "script": "tools/build_ref_board.ps1",
+      "args": { "Source": "{{RefsDir}}", "Out": "{{OutPur}}", "Title": "{{Title}}", "Preview": "true" }
+    },
+    {
+      "id": "review_refs",
+      "type": "gate",
+      "message": "Review the PureRef board/refs. Approve to continue, or set params before next step."
+    },
+    {
+      "id": "review_concept",
+      "type": "gate",
+      "message": "Generate/pick a concept image (agent/manual). Set param Image=<path> then approve."
+    },
+    {
+      "id": "asset_3d",
+      "type": "ps1",
+      "script": "tools/asset_chain.ps1",
+      "args": { "Image": "{{Image}}", "Name": "{{Name}}", "Height": "{{Height}}", "Category": "{{Category}}" }
+    },
+    {
+      "id": "review_3d",
+      "type": "gate",
+      "message": "Review GLB/Blender/Godot import. Approve to mark done."
+    }
+  ]
+}

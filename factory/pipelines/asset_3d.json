@@ -1,0 +1,40 @@
+{
+  "name": "asset_3d",
+  "description": "General 3D asset route: image -> textured GLB -> Godot import -> verify. Wraps tools/asset_chain.ps1 (no hardcoded values).",
+  "required": ["Image", "Name"],
+  "params": {
+    "Image": "",
+    "Name": "",
+    "Height": "0",
+    "Size": "0",
+    "Tris": "12000",
+    "ColTris": "300",
+    "Category": "Props",
+    "Pipeline": "512",
+    "Remesh": "512",
+    "TextureSize": "2048",
+    "TextureSteps": "12",
+    "SkipImport": false
+  },
+  "steps": [
+    {
+      "id": "asset_chain",
+      "type": "ps1",
+      "script": "tools/asset_chain.ps1",
+      "args": {
+        "Image": "{{Image}}",
+        "Name": "{{Name}}",
+        "Height": "{{Height}}",
+        "Size": "{{Size}}",
+        "Tris": "{{Tris}}",
+        "ColTris": "{{ColTris}}",
+        "Category": "{{Category}}",
+        "Pipeline": "{{Pipeline}}",
+        "Remesh": "{{Remesh}}",
+        "TextureSize": "{{TextureSize}}",
+        "TextureSteps": "{{TextureSteps}}",
+        "SkipImport": "{{SkipImport}}"
+      }
+    }
+  ]
+}

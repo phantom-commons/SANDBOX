@@ -1,0 +1,53 @@
+{
+  "name": "asset_pipeline",
+  "description": "General-purpose AI asset lifecycle: image -> mesh+texture -> Godot import -> verify -> LODs. No hardcoded project values.",
+  "required": ["Image", "Name"],
+  "params": {
+    "Image": "",
+    "Name": "",
+    "Height": "0",
+    "Size": "0",
+    "Tris": "12000",
+    "ColTris": "300",
+    "Category": "Props",
+    "Pipeline": "512",
+    "Remesh": "512",
+    "TextureSize": "2048",
+    "TextureSteps": "12",
+    "SkipImport": false,
+    "LodsOutDir": "",
+    "LodsLevels": "12000,6000,2000"
+  },
+  "steps": [
+    {
+      "id": "ai_mesh",
+      "type": "ps1",
+      "script": "tools/asset_chain.ps1",
+      "args": {
+        "Image": "{{Image}}",
+        "Name": "{{Name}}",
+        "Height": "{{Height}}",
+        "Size": "{{Size}}",
+        "Tris": "{{Tris}}",
+        "ColTris": "{{ColTris}}",
+        "Category": "{{Category}}",
+        "Pipeline": "{{Pipeline}}",
+        "Remesh": "{{Remesh}}",
+        "TextureSize": "{{TextureSize}}",
+        "TextureSteps": "{{TextureSteps}}",
+        "SkipImport": "{{SkipImport}}"
+      }
+    },
+    {
+      "id": "lods",
+      "type": "ps1",
+      "script": "tools/make_lods.ps1",
+      "args": {
+        "Input": "{{SANDBOX}}/godot/assets/models/{{Name}}.glb",
+        "Name": "{{Name}}",
+        "OutDir": "{{LodsOutDir}}",
+        "Levels": "{{LodsLevels}}"
+      }
+    }
+  ]
+}

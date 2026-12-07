@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/vagon/vagon_interior.tscn" id="1_scene"]
+[ext_resource type="Script" path="res://tools/screenshot.gd" id="2_shot"]
+
+[node name="Shot" type="Node"]
+
+[node name="Scene" parent="." instance=ExtResource("1_scene")]
+
+[node name="Shotter" type="Node" parent="."]
+script = ExtResource("2_shot")

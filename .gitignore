@@ -1,0 +1,26 @@
+# Godot
+.godot/
+*.import
+*.tmp
+*.translation
+
+# Blender
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+
+# Python
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cachés y salidas generadas
+scratch/
+logs/
+backups/
+_archive/

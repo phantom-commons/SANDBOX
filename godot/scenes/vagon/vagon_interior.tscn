@@ -1,0 +1,220 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/vagon_interior.glb" id="1_vagon"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="4_flicker"]
+[ext_resource type="PackedScene" path="res://assets/models/station_platform.glb" id="5_station"]
+[ext_resource type="PackedScene" path="res://assets/models/mannequin_175.glb" id="6_mannequin"]
+
+[sub_resource type="Environment" id="Environment_vagon"]
+background_mode = 1
+background_color = Color(0.008, 0.01, 0.014, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.27, 0.29, 0.34, 1)
+ambient_light_energy = 0.38
+tonemap_mode = 2
+tonemap_exposure = 1.0
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.08
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.05, 0.06, 0.085, 1)
+fog_density = 0.012
+fog_sky_affect = 0.0
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 0.8
+
+[sub_resource type="BoxShape3D" id="Box_floor"]
+size = Vector3(2.6, 0.2, 10.4)
+
+[sub_resource type="BoxShape3D" id="Box_ceiling"]
+size = Vector3(2.6, 0.2, 10.4)
+
+[sub_resource type="BoxShape3D" id="Box_wall"]
+size = Vector3(0.2, 2.4, 10.4)
+
+[sub_resource type="BoxShape3D" id="Box_end"]
+size = Vector3(2.8, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_bench"]
+size = Vector3(0.72, 0.98, 3.5)
+
+[node name="VagonInterior" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_vagon")
+
+[node name="Station" parent="." instance=ExtResource("5_station")]
+
+[node name="Vagon" parent="." instance=ExtResource("1_vagon")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("Box_floor")
+
+[node name="Ceiling" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 2.33, 0)
+shape = SubResource("Box_ceiling")
+
+[node name="WallLeft" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-1.35, 1.2, 0)
+shape = SubResource("Box_wall")
+
+[node name="WallRight" type="CollisionShape3D" parent="Collision"]
+position = Vector3(1.35, 1.2, 0)
+shape = SubResource("Box_wall")
+
+[node name="EndNear" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.2, 5.15)
+shape = SubResource("Box_end")
+
+[node name="EndFar" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 1.2, -5.15)
+shape = SubResource("Box_end")
+
+[node name="BenchLeftNear" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.94, 0.49, 3.0)
+shape = SubResource("Box_bench")
+
+[node name="BenchRightNear" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.94, 0.49, 3.0)
+shape = SubResource("Box_bench")
+
+[node name="BenchLeftFar" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.94, 0.49, -3.0)
+shape = SubResource("Box_bench")
+
+[node name="BenchRightFar" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.94, 0.49, -3.0)
+shape = SubResource("Box_bench")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="CeilingLight1" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.05, 3.75)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.0
+omni_range = 4.6
+shadow_enabled = true
+script = ExtResource("4_flicker")
+base_energy = 1.0
+flicker = 0.05
+
+[node name="CeilingLight2" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.05, 2.15)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.92
+omni_range = 4.2
+script = ExtResource("4_flicker")
+base_energy = 0.92
+flicker = 0.08
+
+[node name="CeilingLight3" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.05, -2.15)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 0.92
+omni_range = 4.2
+script = ExtResource("4_flicker")
+base_energy = 0.92
+flicker = 0.12
+
+[node name="CeilingLight4" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 2.05, -3.75)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 1.0
+omni_range = 4.6
+shadow_enabled = true
+script = ExtResource("4_flicker")
+base_energy = 1.0
+flicker = 0.05
+
+[node name="EmergencyLight" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 1.8, -4.85)
+light_color = Color(1, 0.16, 0.12, 1)
+light_energy = 0.55
+omni_range = 3.2
+script = ExtResource("4_flicker")
+base_energy = 0.55
+flicker = 0.35
+
+[node name="BounceFill" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 1.65, 0)
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 0.32
+omni_range = 7.5
+
+[node name="BounceFill2" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 1.65, 3.6)
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 0.22
+omni_range = 4.5
+
+[node name="StationLights" type="Node3D" parent="."]
+
+[node name="Platform1" type="OmniLight3D" parent="StationLights"]
+position = Vector3(2.75, 3.45, 6)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.6
+omni_range = 16.0
+
+[node name="Platform2" type="OmniLight3D" parent="StationLights"]
+position = Vector3(2.75, 3.45, -6)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.6
+omni_range = 16.0
+
+[node name="Platform3" type="OmniLight3D" parent="StationLights"]
+position = Vector3(2.75, 3.45, 18)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.3
+omni_range = 16.0
+
+[node name="Platform4" type="OmniLight3D" parent="StationLights"]
+position = Vector3(2.75, 3.45, -18)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.3
+omni_range = 16.0
+
+[node name="FarTrack1" type="OmniLight3D" parent="StationLights"]
+position = Vector3(-3.95, 3.45, 0)
+light_color = Color(0.9, 0.94, 1, 1)
+light_energy = 1.1
+omni_range = 15.0
+
+[node name="FarTrack2" type="OmniLight3D" parent="StationLights"]
+position = Vector3(-3.95, 3.45, 14)
+light_color = Color(0.9, 0.94, 1, 1)
+light_energy = 0.9
+omni_range = 15.0
+
+[node name="FarTrack3" type="OmniLight3D" parent="StationLights"]
+position = Vector3(-3.95, 3.45, -14)
+light_color = Color(0.9, 0.94, 1, 1)
+light_energy = 0.9
+omni_range = 15.0
+
+[node name="PlatformFill1" type="OmniLight3D" parent="StationLights"]
+position = Vector3(4.2, 2.4, 2.4)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.5
+omni_range = 6.5
+
+[node name="PlatformFill2" type="OmniLight3D" parent="StationLights"]
+position = Vector3(4.2, 2.4, -2.4)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.5
+omni_range = 6.5
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.1, 4.2)
+
+[node name="MannequinAisle" parent="." instance=ExtResource("6_mannequin")]
+position = Vector3(0, 0, -4.5)
+
+[node name="MannequinPlatform" parent="." instance=ExtResource("6_mannequin")]
+position = Vector3(3.15, 0, 2.4)
+rotation = Vector3(0, -1.5708, 0)

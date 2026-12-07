@@ -1,0 +1,32 @@
+{
+  "name": "Tree",
+  "ruta_glb": "assets/Tree/final/Tree.glb",
+  "ruta_glb_godot": "godot/assets/models/Tree.glb",
+  "ruta_blend": "assets/Tree/final/Tree.blend",
+  "mb_glb": 0.23,
+  "mb_blend": 0.485,
+  "sha256_glb": "05fcd7479e3da2c45a2a177aa51899d0625cd860edb0884a51daf7f9b7c745bd",
+  "sha256_blend": "4e3e99618cbf4b963756c35676c8235b07c23db987df23c485d02f765ea65a20",
+  "verts_visual": 6195,
+  "tris_visual": 12322,
+  "tris_collider": 280,
+  "tris_total_glb": 12602,
+  "materiales": [
+    "Tree_Mat"
+  ],
+  "uvs": false,
+  "texturas": [],
+  "maps": "none",
+  "escala_m_glb": [
+    3.1766,
+    3.0267,
+    3.2155
+  ],
+  "altura_m": 3.0,
+  "concepto": "assets/Tree/concept/tree_concept_oak.png",
+  "seed_concepto": 42,
+  "job_generacion": "bb6f80bd",
+  "metodo": "TRELLIS raw 8720893 tris -> bake_asset v12 voxel directo 0.03 (12332 tris) --maps none -> normalize --high-poly --height 3 --col-tris 300 --no-uv",
+  "max_ray_used": 0.0,
+  "fecha": "2026-12-06"
+}

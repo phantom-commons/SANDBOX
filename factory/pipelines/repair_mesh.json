@@ -1,0 +1,26 @@
+{
+  "name": "repair_mesh",
+  "description": "General mesh repair: gentle/game/print modes. No hardcoded values.",
+  "required": ["Input", "Output"],
+  "params": {
+    "Input": "",
+    "Output": "",
+    "Mode": "gentle",
+    "TargetTris": "0",
+    "VoxelSize": "0.01"
+  },
+  "steps": [
+    {
+      "id": "repair",
+      "type": "ps1",
+      "script": "tools/repair_mesh.ps1",
+      "args": {
+        "Input": "{{Input}}",
+        "Output": "{{Output}}",
+        "Mode": "{{Mode}}",
+        "TargetTris": "{{TargetTris}}",
+        "VoxelSize": "{{VoxelSize}}"
+      }
+    }
+  ]
+}

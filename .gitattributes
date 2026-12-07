@@ -1,0 +1,8 @@
+* text=auto
+
+*.glb binary
+*.gltf binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.zip binary

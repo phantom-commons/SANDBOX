@@ -1,0 +1,24 @@
+{
+  "name": "lods",
+  "description": "General LOD route: source GLB -> decimated LOD GLBs + manifest. No hardcoded values.",
+  "required": ["Input", "Name"],
+  "params": {
+    "Input": "",
+    "Name": "",
+    "OutDir": "",
+    "Levels": "12000,6000,2000"
+  },
+  "steps": [
+    {
+      "id": "make_lods",
+      "type": "ps1",
+      "script": "tools/make_lods.ps1",
+      "args": {
+        "Input": "{{Input}}",
+        "Name": "{{Name}}",
+        "OutDir": "{{OutDir}}",
+        "Levels": "{{Levels}}"
+      }
+    }
+  ]
+}
